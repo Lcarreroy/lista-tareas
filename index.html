@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <h1><i class="fas fa-check-double"></i> Task Manager</h1>
+      <div class="stats">
+        <span id="total">0 tareas</span>
+        <span id="completadas">0 completadas</span>
+      </div>
+    </header>
+
+    <section class="formulario">
+      <h2>Nueva Tarea</h2>
+      <div class="form-group">
+        <input type="text" id="input-titulo" placeholder="Título de la tarea...">
+      </div>
+      <div class="form-group">
+        <textarea id="input-descripcion" placeholder="Descripción (opcional)..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha límite</label>
+          <input type="datetime-local" id="input-fecha">
+        </div>
+        <div class="form-group">
+          <label>Prioridad</label>
+          <select id="input-prioridad">
+            <option value="baja">🟢 Baja</option>
+            <option value="media" selected>🟡 Media</option>
+            <option value="alta">🔴 Alta</option>
+          </select>
+        </div>
+      </div>
+      <button id="btn-añadir"><i class="fas fa-plus"></i> Añadir Tarea</button>
+    </section>
+
+    <section class="filtros">
+      <button class="filtro activo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro" data-filtro="completadas">Completadas</button>
+    </section>
+
+    <section id="lista-tareas"></section>
+
+    </div>
+
+<!-- Modal editar -->
+    <div class="modal" id="modal">
+    <div class="modal-content">
+    <h2>Editar Tarea</h2>
+    <div class="form-group">
+        <input type="text" id="edit-titulo" placeholder="Título...">
+    </div>
+    <div class="form-group">
+        <textarea id="edit-descripcion" placeholder="Descripción..."></textarea>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+        <label>Fecha límite</label>
+        <input type="datetime-local" id="edit-fecha">
+        </div>
+        <div class="form-group">
+        <label>Prioridad</label>
+        <select id="edit-prioridad">
+            <option value="baja">🟢 Baja</option>
+            <option value="media">🟡 Media</option>
+            <option value="alta">🔴 Alta</option>
+        </select>
+        </div>
+    </div>
+    <div class="modal-buttons">
+        <button id="btn-guardar-edit"><i class="fas fa-save"></i> Guardar</button>
+        <button id="btn-cancelar"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

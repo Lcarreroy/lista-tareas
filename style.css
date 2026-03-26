@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+    min-height: 100vh;
+    color: #fff;
+}
+
+.app {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    }
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #6c63ff, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.stats span {
+    background: #1e1e35;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid #2a2a4a;
+    }
+
+/* FORMULARIO */
+.formulario {
+    background: #1e1e35;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #2a2a4a;
+    }
+
+.formulario h2 {
+    font-size: 1.1rem;
+    color: #a78bfa;
+    margin-bottom: 16px;
+    }
+
+.form-group {
+    margin-bottom: 12px;
+    }
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 6px;
+    }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    }
+
+input[type="text"],
+input[type="datetime-local"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    background: #12122a;
+    border: 1px solid #2a2a4a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #6c63ff;
+}
+
+textarea {
+    height: 80px;
+    resize: none;
+}
+
+select option {
+    background: #1e1e35;
+    }
+
+#btn-añadir {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #6c63ff, #a78bfa);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.3s;
+}
+
+#btn-añadir:hover {
+    opacity: 0.85;
+}
+
+/* FILTROS */
+.filtros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtro {
+    padding: 8px 20px;
+    border: 1px solid #2a2a4a;
+    background: #1e1e35;
+    color: #aaa;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.filtro.activo {
+    background: linear-gradient(90deg, #6c63ff, #a78bfa);
+    color: white;
+    border-color: transparent;
+}
+
+/* TAREAS */
+.tarea {
+    background: #1e1e35;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid #2a2a4a;
+    transition: transform 0.2s;
+}
+
+.tarea:hover {
+    transform: translateX(4px);
+}
+
+.tarea.completada {
+    opacity: 0.6;
+}
+
+.tarea.completada .tarea-titulo {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.tarea-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.tarea-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #6c63ff;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarea-check.checked {
+    background: #6c63ff;
+}
+
+.tarea-check.checked::after {
+    content: '✓';
+    color: white;
+    font-size: 0.8rem;
+}
+
+.tarea-titulo {
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.prioridad {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.prioridad.alta { background: #ff4d4d22; color: #ff4d4d; }
+.prioridad.media { background: #ffd70022; color: #ffd700; }
+.prioridad.baja { background: #00ff8822; color: #00ff88; }
+
+.tarea-descripcion {
+    font-size: 0.88rem;
+    color: #aaa;
+    margin-bottom: 10px;
+    padding-left: 34px;
+}
+
+.tarea-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 34px;
+}
+
+.tarea-tiempo {
+    font-size: 0.82rem;
+    color: #a78bfa;
+}
+
+.tarea-tiempo.urgente { color: #ff4d4d; }
+.tarea-tiempo.vencida { color: #ff4d4d; text-decoration: line-through; }
+
+.tarea-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: opacity 0.3s;
+}
+
+.btn-editar {
+    background: #6c63ff22;
+    color: #a78bfa;
+}
+
+.btn-eliminar {
+    background: #ff4d4d22;
+    color: #ff4d4d;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover {
+    opacity: 0.7;
+}
+
+.sin-tareas {
+    text-align: center;
+    color: #aaa;
+    padding: 40px;
+    font-size: 1rem;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000088;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.activo {
+    display: flex;
+}
+
+.modal-content {
+    background: #1e1e35;
+    border-radius: 16px;
+    padding: 28px;
+    width: 90%;
+    max-width: 500px;
+    border: 1px solid #2a2a4a;
+}
+
+.modal-content h2 {
+    color: #a78bfa;
+    margin-bottom: 16px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#btn-guardar-edit {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(90deg, #6c63ff, #a78bfa);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+#btn-cancelar {
+    padding: 12px 20px;
+    background: #ff4d4d22;
+    color: #ff4d4d;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-wrap: wrap;
+    }
+
+    .tarea-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+    }
